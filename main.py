@@ -24,7 +24,7 @@ def main():
     player = Player(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
     asteroidfield = AsteroidField()
     dt = 0
-    
+
 
     while True:
         log_state()
@@ -50,7 +50,7 @@ def main():
             for shot in shots:
                 if asteroid.collides_with(shot):
                     log_event("asteroid_shot")
-                    asteroid.kill()
+                    asteroid.split()
                     shot.kill()
 
         # limit the framerate to 60 FPS
